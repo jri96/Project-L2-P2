@@ -83,3 +83,92 @@ body {
 .verborgen {
     display: none;
 }
+
+/* layout met menu */
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.menu {
+    width: 230px;
+    background-color: #0a7ea4;
+    color: #ffffff;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-logo {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 24px;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.menu li a {
+    display: block;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu li a:hover,
+.menu li a.actief {
+    background-color: #08698a;
+}
+
+.menu-gebruiker {
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding-top: 12px;
+    font-size: 14px;
+}
+
+.menu-gebruiker a {
+    display: block;
+    margin-top: 6px;
+    color: #ffffff;
+}
+
+.inhoud {
+    flex: 1;
+    padding: 32px;
+}
+
+.inhoud h1 {
+    margin: 0;
+}
+
+/* dashboard kaarten */
+.kaarten {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.kaart {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.kaart-titel {
+    display: block;
+    color: #5b6b7b;
+    margin-bottom: 8px;
+}
+
+.kaart-waarde {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0a7ea4;
+}

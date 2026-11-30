@@ -5,6 +5,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../app/Database.php';
 require_once __DIR__ . '/../app/Auth.php';
 require_once __DIR__ . '/../app/controllers/AuthController.php';
+require_once __DIR__ . '/../app/controllers/DashboardController.php';
 
 $pagina = $_GET['pagina'] ?? 'login';
 
@@ -27,6 +28,12 @@ switch ($pagina) {
         Auth::vereisLogin();
         echo '<h1>Welkom ' . htmlspecialchars(Auth::gebruiker()['naam']) . '</h1>';
         echo '<a href="index.php?pagina=logout">Uitloggen</a>';
+        break;
+
+    case 'dashboard':
+        Auth::vereisLogin();
+        $dashboard = new DashboardController();
+        $dashboard->index();
         break;
 
     default:
