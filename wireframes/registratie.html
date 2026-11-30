@@ -86,7 +86,29 @@
       <p class="noot"><a href="privacy.html">Lees de privacyverklaring (v1.2)</a></p>
       <p class="fout" id="fout-privacy"></p>
     </fieldset>
+      <p class="melding" id="formulier-melding" role="status"></p>
+      <button class="knop" type="submit">Registreren</button>
     </form>
+    <section id="gelukt" hidden>
+      <p class="melding ok" id="gelukt-tekst" role="status" tabindex="-1">Je account is aangemaakt.</p>
+      <p>Je kunt nu inloggen met je e-mailadres en wachtwoord.</p>
+      <button class="knop" type="button" id="toon-inloggen">Inloggen</button>
+    </section>
+    <form id="form-inloggen" hidden novalidate>
+      <h2>Inloggen</h2>
+      <p class="lead">Gebruik het e-mailadres en wachtwoord van je account.</p>
+      <p class="melding" id="login-melding" role="status"></p>
+      <div class="veld">
+        <label for="login-email">E-mailadres</label>
+        <input id="login-email" name="email" type="email" autocomplete="username">
+      </div>
+      <div class="veld">
+        <label for="login-wachtwoord">Wachtwoord</label>
+        <input id="login-wachtwoord" name="wachtwoord" type="password" autocomplete="current-password">
+      </div>
+      <button class="knop" type="submit">Inloggen</button>
+    </form>
+    <p class="noot" id="schets-noot">Schets van de registratiepagina (US-01).</p>
   </main>
 </div>
 </body>
