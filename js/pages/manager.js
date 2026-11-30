@@ -8,7 +8,7 @@ P.dashboard = () => {
   catch (x) { return view(`<h1>Dashboard</h1>${msg('error', DBLOAD)}`); }
   const empty = c.every(x => x[1] === 0); const open = S.facturen.filter(f => f.status === 'open').reduce((s, f) => s + f.totaal, 0);
   view(`<h1>Dashboard</h1><p class="sub">${new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>${empty ? msg('info', 'Er zijn nog geen gegevens beschikbaar.') : ''}
-  <div class="grid">${c.map(([l, v]) => `<div class="card"><div class="muted small">${l}</div><div class="stat">${v}</div></div>`).join('')}</div>
+  <div class="grid">${c.map(([l, v, link]) => `<a class="card kaart-link" href="#${link}"><div class="muted small">${l}</div><div class="stat">${v}</div></a>`).join('')}</div>
   ${empty ? '' : `<p class="muted small">Openstaand bedrag: <b>${euro(open)}</b> · waarvan verlopen: <b>${euro(S.facturen.filter(verlopen).reduce((s, f) => s + f.totaal, 0))}</b></p>`}
   <div class="card"><h2>Menu</h2><div class="actions" style="margin:0">${NAV.manager.slice(1).map(([h, t]) => `<a class="btn sec" href="#${h}">${t}</a>`).join('')}<a class="btn ghost" href="#backlog">Backlog</a></div></div>`);
 };
