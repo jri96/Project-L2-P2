@@ -116,13 +116,17 @@ P.log = () => {
   const users = [...new Map(S.log.map(l => [l.userId, l.naam])).entries()];
   view(`<h1>Toegangslog</h1><p class="sub">Wie wanneer patiëntgegevens heeft bekeken of gewijzigd (AVG). Regels kunnen niet worden gewijzigd of verwijderd.</p>
   <div class="card"><div class="row2"><div><label for="fu" style="margin-top:0">Gebruiker</label><select id="fu"><option value="">Alle gebruikers</option>${opts(users)}</select></div><div><label for="fd" style="margin-top:0">Datum</label><input id="fd" type="date"></div></div>
-  <label class="chk" style="margin-top:12px"><input type="checkbox" id="fp" checked> Alleen regels over patiëntgegevens</label><div id="lt" style="margin-top:12px"></div></div>`);
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="fp" checked> Alleen regels over patiëntgegevens</label>
+  <div class="actions"><button type="button" class="btn sm ghost" id="wis">Filters wissen</button><span class="muted small" id="aantal"></span></div>
+  <div id="lt" style="margin-top:12px"></div></div>`);
   const draw = () => {
     const u = $('#fu').value, d = $('#fd').value, onlyP = $('#fp').checked;
     if (!S.log.length) return $('#lt').innerHTML = msg('info', 'Er zijn nog geen toegangsregistraties.');
     const L = S.log.filter(l => (!u || String(l.userId) === u) && (!d || l.tijd.slice(0, 10) === d || iso(new Date(l.tijd)) === d) && (!onlyP || l.patientId));
+    $('#aantal').textContent = `${L.length} van de ${S.log.length} regels` + (L.length > 300 ? ' (de nieuwste 300 worden getoond)' : '');
     $('#lt').innerHTML = L.length ? `<table class="stack"><thead><tr><th>Datum/tijd</th><th>Gebruiker</th><th>Rol</th><th>Actie</th><th>Patiënt</th><th>Omschrijving</th></tr></thead><tbody>${L.slice(0, 300).map(l => `<tr><td class="nowrap">${fmtDT(l.tijd)}</td><td>${esc(l.naam)}</td><td>${esc(ROLNAAM[l.rol] || '')}</td><td>${esc(l.type)}</td><td>${l.patientId ? esc(naam(user(l.patientId)) === '–' ? 'Patiënt #' + l.patientId : naam(user(l.patientId))) : '—'}</td><td>${esc(l.actie)}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Geen regels voor dit filter.</p>';
   };
+  $('#wis').onclick = () => { $('#fu').value = ''; $('#fd').value = ''; $('#fp').checked = true; draw(); };
   $('#fu').onchange = draw; $('#fd').onchange = draw; $('#fp').onchange = draw; draw();
 };
 
