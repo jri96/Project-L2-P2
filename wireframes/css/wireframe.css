@@ -61,3 +61,12 @@ input:focus, textarea:focus, button:focus-visible, a:focus-visible {
   cursor: pointer;
 }
 .noot { margin: 8px 0 0; color: #5c5c5c; font-size: 13px; }
+[hidden] { display: none !important; }
+input.ongeldig, textarea.ongeldig { border-color: #9b1c1c; background: #fff5f5; }
+.fout { color: #9b1c1c; font-size: 14px; font-weight: 650; margin: 4px 0 0; }
+.fout:empty { display: none; }
+.melding { margin: 12px 0; padding: 10px 12px; border: 1.5px solid #222; font-weight: 650; }
+.melding:empty { display: none; }
+.melding.fout { border-color: #9b1c1c; color: #9b1c1c; background: #fff5f5; }
+.melding.ok { border-color: #0d6b3d; color: #0d6b3d; background: #e5f6ec; }
+.knop.licht { background: #fff; color: #111; }
