@@ -66,3 +66,16 @@ body {
 .login-form button:hover {
     background-color: #08698a;
 }
+
+/* meldingen */
+.melding {
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border-radius: 4px;
+}
+
+.melding-fout {
+    background-color: #fdecea;
+    color: #a12622;
+    border: 1px solid #f5c2bf;
+}

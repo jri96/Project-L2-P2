@@ -5,6 +5,10 @@
         <h1>SmilePro</h1>
         <p class="subtitel">Log in met je e-mailadres en wachtwoord</p>
 
+        <?php if (!empty($fout)): ?>
+            <div class="melding melding-fout"><?= htmlspecialchars($fout) ?></div>
+        <?php endif; ?>
+
         <label for="email">E-mailadres</label>
         <input type="email" id="email" name="email" value="<?= htmlspecialchars($email ?? '') ?>" required>
 
