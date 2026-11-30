@@ -66,7 +66,19 @@
     document.getElementById('login-melding').className = 'melding';
   }
 
-  document.getElementById('schets-noot').textContent = 'Schets van de registratiepagina (US-01). Bestaand account: patient@smilepro.nl, wachtwoord Welkom123!.';
+  document.getElementById('schets-noot').textContent = 'Testaccount dat al bestaat: patient@smilepro.nl, wachtwoord Welkom123!.';
+
+  function koppelToon(knopId, veld) {
+    const knop = document.getElementById(knopId);
+    knop.addEventListener('click', () => {
+      const zichtbaar = veld.type === 'password';
+      veld.type = zichtbaar ? 'text' : 'password';
+      knop.textContent = zichtbaar ? 'Verberg' : 'Toon';
+      knop.setAttribute('aria-pressed', String(zichtbaar));
+    });
+  }
+  koppelToon('toon-wachtwoord', form.elements.wachtwoord);
+  koppelToon('toon-login-wachtwoord', login.elements.wachtwoord);
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -172,6 +184,10 @@
   document.getElementById('herstel').addEventListener('click', () => {
     localStorage.setItem(SLEUTEL, JSON.stringify(standaard()));
     form.reset();
+    form.elements.wachtwoord.type = 'password';
+    const toonKnop = document.getElementById('toon-wachtwoord');
+    toonKnop.textContent = 'Toon';
+    toonKnop.setAttribute('aria-pressed', 'false');
     wisFouten(form);
     formulierMelding.textContent = '';
     formulierMelding.className = 'melding';

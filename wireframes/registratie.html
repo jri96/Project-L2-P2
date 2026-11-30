@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US-01 Registratiepagina - wireframe</title>
+<title>Account aanmaken – SmilePro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/wireframe.css">
 </head>
 <body>
 <div class="phone">
   <header class="top">
-    <p class="schets">Wireframe | telefoon | US-01</p>
-    <p class="merk">SmilePro</p>
-    <h1>Account aanmaken</h1>
-    <p class="lead">Nieuwe patiënt. Velden met een ster zijn verplicht.</p>
+    <a class="merk" href="registratie.html"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4c3 0 5 2 8 2s5-2 8-2c4 0 6 4 5 9-1 4-2 7-3 12-.5 3-3 4-4 1l-2-7c-.5-2-3.5-2-4 0l-2 7c-1 3-3.5 2-4-1-1-5-2-8-3-12C2 8 4 4 8 4z" fill="#fff"/><path d="M9 9c1.5-1 3-1 4 0" stroke="#7fe0c4" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>SmilePro</span></a>
+    <p class="top-label">Nieuwe patiënt</p>
   </header>
   <main>
+    <h1>Account aanmaken</h1>
+    <p class="lead">Vul je gegevens in, dan zet de praktijk je dossier meteen digitaal klaar. Velden met een ster zijn verplicht.</p>
     <form id="form-registratie" novalidate>
     <fieldset>
       <legend>Persoonlijke gegevens</legend>
@@ -43,7 +45,7 @@
       <p class="fout" id="fout-adres"></p>
       <div class="veld">
         <label for="postcode">Postcode *</label>
-        <input id="postcode" name="postcode" type="text" autocomplete="postal-code">
+        <input id="postcode" name="postcode" type="text" autocomplete="postal-code" placeholder="1234 AB">
       </div>
       <p class="fout" id="fout-postcode"></p>
       <div class="veld">
@@ -56,12 +58,12 @@
       <legend>Contact</legend>
       <div class="veld">
         <label for="telefoon">Telefoonnummer *</label>
-        <input id="telefoon" name="telefoon" type="tel" autocomplete="tel">
+        <input id="telefoon" name="telefoon" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12345678">
       </div>
       <p class="fout" id="fout-telefoon"></p>
       <div class="veld">
         <label for="email">E-mailadres *</label>
-        <input id="email" name="email" type="email" autocomplete="email">
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="naam@voorbeeld.nl">
       </div>
       <p class="fout" id="fout-email"></p>
     </fieldset>
@@ -69,14 +71,17 @@
       <legend>Medisch dossier</legend>
       <div class="veld">
         <label for="medisch">Allergieën, medicijnen, aandoeningen <span class="opt">(optioneel)</span></label>
-        <textarea id="medisch" name="medisch"></textarea>
+        <textarea id="medisch" name="medisch" placeholder="Bijvoorbeeld: allergisch voor penicilline"></textarea>
       </div>
     </fieldset>
     <fieldset>
       <legend>Account</legend>
       <div class="veld">
         <label for="wachtwoord">Wachtwoord * <span class="opt">(minimaal 8 tekens)</span></label>
-        <input id="wachtwoord" name="wachtwoord" type="password" autocomplete="new-password">
+        <div class="wachtwoord-rij">
+          <input id="wachtwoord" name="wachtwoord" type="password" autocomplete="new-password">
+          <button class="toon" type="button" id="toon-wachtwoord" aria-pressed="false">Toon</button>
+        </div>
       </div>
       <p class="fout" id="fout-wachtwoord"></p>
       <div class="vink">
@@ -91,7 +96,7 @@
     </form>
     <section id="gelukt" hidden>
       <p class="melding ok" id="gelukt-tekst" role="status" tabindex="-1">Je account is aangemaakt.</p>
-      <p>Je kunt nu inloggen met je e-mailadres en wachtwoord.</p>
+      <p>Welkom bij SmilePro. Je kunt nu inloggen met je e-mailadres en wachtwoord.</p>
       <button class="knop" type="button" id="toon-inloggen">Inloggen</button>
     </section>
     <form id="form-inloggen" hidden novalidate>
@@ -104,13 +109,18 @@
       </div>
       <div class="veld">
         <label for="login-wachtwoord">Wachtwoord</label>
-        <input id="login-wachtwoord" name="wachtwoord" type="password" autocomplete="current-password">
+        <div class="wachtwoord-rij">
+          <input id="login-wachtwoord" name="wachtwoord" type="password" autocomplete="current-password">
+          <button class="toon" type="button" id="toon-login-wachtwoord" aria-pressed="false">Toon</button>
+        </div>
       </div>
       <button class="knop" type="submit">Inloggen</button>
     </form>
-    <p class="noot" id="schets-noot">Schets van de registratiepagina (US-01).</p>
-    <button type="button" class="knop licht" id="herstel">Demogegevens herstellen</button>
   </main>
+  <aside class="demo">
+    <p class="noot" id="schets-noot">Testaccount dat al bestaat: patient@smilepro.nl, wachtwoord Welkom123!.</p>
+    <button type="button" class="knop licht" id="herstel">Demogegevens herstellen</button>
+  </aside>
 </div>
 <script src="js/registratie.js"></script>
 </body>
