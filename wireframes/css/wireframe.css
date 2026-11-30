@@ -70,3 +70,6 @@ input.ongeldig, textarea.ongeldig { border-color: #9b1c1c; background: #fff5f5; 
 .melding.fout { border-color: #9b1c1c; color: #9b1c1c; background: #fff5f5; }
 .melding.ok { border-color: #0d6b3d; color: #0d6b3d; background: #e5f6ec; }
 .knop.licht { background: #fff; color: #111; }
+h2 { font-size: 18px; margin: 16px 0 6px; }
+.phone main > p { margin: 0 0 12px; }
+a { color: #111; }
