@@ -92,10 +92,23 @@ P.kwaliteit = () => {
     const rows = Object.entries(cnt).sort((a, b) => b[1] - a[1]); const max = Math.max(1, ...rows.map(r => r[1]));
     const T = dentists().filter(d => !tid || d.id === tid);
     $('#out').innerHTML = `<div class="card"><h2>Uitgevoerde behandelingen</h2>${rows.length ? `<table><thead><tr><th>Behandeling</th><th class="num">Aantal</th><th style="width:40%"></th></tr></thead><tbody>${rows.map(([o, n]) => `<tr><td>${esc(o)}</td><td class="num">${n}</td><td><div style="height:12px;border-radius:6px;background:var(--pri);width:${(n / max * 100).toFixed(0)}%"></div></td></tr>`).join('')}</tbody></table>` : '<p class="muted">Geen behandelingen in deze periode.</p>'}</div>
-    <div class="card"><h2>Feedbackscores per tandarts</h2><table><thead><tr><th>Tandarts</th><th class="num">Gemiddelde</th><th class="num">Aantal</th></tr></thead><tbody>${T.map(d => { const fb = S.feedback.filter(x => x.tandartsId === d.id && x.tijd.slice(0, 10) >= van && x.tijd.slice(0, 10) <= tot); return `<tr><td>${esc(naam(d))}</td><td class="num">${fb.length ? (fb.reduce((s, x) => s + x.score, 0) / fb.length).toFixed(1).replace('.', ',') + ' / 5' : 'Nog geen scores'}</td><td class="num">${fb.length}</td></tr>`; }).join('')}</tbody></table></div>`;
+    <div class="card"><h2>Feedbackscores per tandarts</h2><table><thead><tr><th>Tandarts</th><th class="num">Gemiddelde</th><th class="num">Aantal</th></tr></thead><tbody>${scoresPerTandarts(T, van, tot).map(r => `<tr><td>${esc(naam(r.tandarts))}</td><td class="num">${r.aantal ? `<span class="sterren" aria-hidden="true">${sterren(r.gemiddelde)}</span> ` + r.gemiddelde.toFixed(1).replace('.', ',') + ' / 5' : 'Nog geen scores'}</td><td class="num">${r.aantal}</td></tr>`).join('')}</tbody></table></div>`;
   };
   f.onchange = draw; f.onsubmit = e => { e.preventDefault(); draw(); }; draw();
 };
+
+/* gemiddelde feedbackscore per tandarts, hoogste score bovenaan */
+const scoresPerTandarts = (tandartsen, van, tot) => {
+  const lijst = tandartsen.map(d => {
+    const fb = S.feedback.filter(x => x.tandartsId === d.id && x.tijd.slice(0, 10) >= van && x.tijd.slice(0, 10) <= tot);
+    const gemiddelde = fb.length ? fb.reduce((som, x) => som + x.score, 0) / fb.length : 0;
+    return { tandarts: d, aantal: fb.length, gemiddelde };
+  });
+  return lijst.sort((a, b) => b.gemiddelde - a.gemiddelde);
+};
+
+// score van 0 tot 5 als sterren, afgerond op hele sterren
+const sterren = score => '★'.repeat(Math.round(score)) + '☆'.repeat(5 - Math.round(score));
 
 /* ----- toegangslog (alleen-lezen) ----- */
 P.log = () => {

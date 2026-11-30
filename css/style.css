@@ -99,3 +99,4 @@ pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-rad
 /* praktijkmanager: klikbare kaarten op het dashboard */
 .kaart-link{display:block;color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
 .kaart-link:hover,.kaart-link:focus-visible{border-color:var(--pri);transform:translateY(-2px)}
+.sterren{color:#f5a524;letter-spacing:1px}
