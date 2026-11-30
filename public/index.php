@@ -8,7 +8,8 @@ $pagina = $_GET['pagina'] ?? 'home';
 
 switch ($pagina) {
     case 'home':
-        echo '<h1>' . APP_NAAM . '</h1>';
+    case 'login':
+        require __DIR__ . '/../app/views/auth/login.php';
         break;
 
     default:
