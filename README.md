@@ -82,6 +82,18 @@ Story #278 *Afspraak annuleren* staat in Azure DevOps op **Removed** en is daaro
 
 In de website staat onder **Backlog** per story hoe je elk scenario test.
 
+## Praktijkmanager (Joeri)
+
+Inloggen met `manager@smilepro.nl`. De praktijkmanager heeft deze pagina's:
+
+- **Dashboard** (`#dashboard`): kaarten met afspraken vandaag, patiënten en openstaande facturen. Je kunt op een kaart klikken om naar dat onderdeel te gaan. Onder de kaarten staat een lijst met de afspraken van vandaag.
+- **Omzet** (`#omzet`): omzet en aantal afspraken per week, maand, jaar of eigen periode. Met **Download als CSV** open je het overzicht in Excel.
+- **Behandelingen & scores** (`#kwaliteit`): hoe vaak behandelingen zijn uitgevoerd en de feedbackscore per tandarts (hoogste bovenaan, met sterren).
+- **Toegangslog** (`#log`): wie wanneer patiëntgegevens heeft bekeken of gewijzigd. Filteren op gebruiker en datum, filters wissen en exporteren als CSV voor een AVG-controle.
+- **Gegevens verwijderen** (`#verwijderen`): patiënt zoeken op naam en de persoonsgegevens verwijderen.
+
+In `database/schema.sql` staan de views `v_dashboard` en `v_feedback_per_tandarts` met dezelfde cijfers voor de echte database.
+
 ## Wat in de echte versie nog anders moet
 
 Dit is een werkend prototype aan de voorkant. Voor productie:
