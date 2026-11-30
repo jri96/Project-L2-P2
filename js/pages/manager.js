@@ -10,7 +10,29 @@ P.dashboard = () => {
   view(`<h1>Dashboard</h1><p class="sub">${new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>${empty ? msg('info', 'Er zijn nog geen gegevens beschikbaar.') : ''}
   <div class="grid">${c.map(([l, v, link]) => `<a class="card kaart-link" href="#${link}"><div class="muted small">${l}</div><div class="stat">${v}</div></a>`).join('')}</div>
   ${empty ? '' : `<p class="muted small">Openstaand bedrag: <b>${euro(open)}</b> · waarvan verlopen: <b>${euro(S.facturen.filter(verlopen).reduce((s, f) => s + f.totaal, 0))}</b></p>`}
+  ${empty ? '' : afsprakenVandaag()}
   <div class="card"><h2>Menu</h2><div class="actions" style="margin:0">${NAV.manager.slice(1).map(([h, t]) => `<a class="btn sec" href="#${h}">${t}</a>`).join('')}<a class="btn ghost" href="#backlog">Backlog</a></div></div>`);
+};
+
+/* lijst met de afspraken van vandaag voor op het dashboard */
+const afsprakenVandaag = () => {
+  const lijst = S.afspraken
+    .filter(a => a.datum === today() && a.status !== 'geannuleerd')
+    .sort((a, b) => a.tijd.localeCompare(b.tijd));
+
+  if (!lijst.length) return `<div class="card"><h2>Afspraken vandaag</h2><p class="muted">Er zijn vandaag geen afspraken.</p></div>`;
+
+  const rijen = lijst.map(a => `<tr>
+      <td class="nowrap">${esc(a.tijd)}</td>
+      <td>${esc(naam(user(a.patientId)))}</td>
+      <td>${esc(naam(user(a.tandartsId)))}</td>
+      <td>${esc(a.soort)}</td>
+      <td>${badge(a.status)}</td>
+    </tr>`).join('');
+
+  return `<div class="card"><h2>Afspraken vandaag</h2>
+    <table class="stack"><thead><tr><th>Tijd</th><th>Patiënt</th><th>Tandarts</th><th>Soort</th><th>Status</th></tr></thead>
+    <tbody>${rijen}</tbody></table></div>`;
 };
 
 /* ----- omzet en afspraken per periode ----- */
