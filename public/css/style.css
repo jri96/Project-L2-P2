@@ -79,3 +79,7 @@ body {
     color: #a12622;
     border: 1px solid #f5c2bf;
 }
+
+.verborgen {
+    display: none;
+}

@@ -47,4 +47,18 @@ class AuthController
         header('Location: index.php?pagina=' . $this->startpaginas[$gebruiker['rol']]);
         exit;
     }
+
+    public function logout()
+    {
+        if (Auth::isIngelogd()) {
+            $log = new Toegangslog();
+            $log->vastleggen(Auth::gebruiker()['id'], 'uitgelogd');
+        }
+
+        $_SESSION = [];
+        session_destroy();
+
+        header('Location: index.php?pagina=login');
+        exit;
+    }
 }

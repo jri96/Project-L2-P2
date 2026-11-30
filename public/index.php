@@ -3,6 +3,7 @@ session_start();
 
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../app/Database.php';
+require_once __DIR__ . '/../app/Auth.php';
 require_once __DIR__ . '/../app/controllers/AuthController.php';
 
 $pagina = $_GET['pagina'] ?? 'login';
@@ -17,8 +18,15 @@ switch ($pagina) {
         }
         break;
 
+    case 'logout':
+        $auth = new AuthController();
+        $auth->logout();
+        break;
+
     case 'home':
-        echo '<h1>Welkom ' . htmlspecialchars($_SESSION['gebruiker']['naam'] ?? '') . '</h1>';
+        Auth::vereisLogin();
+        echo '<h1>Welkom ' . htmlspecialchars(Auth::gebruiker()['naam']) . '</h1>';
+        echo '<a href="index.php?pagina=logout">Uitloggen</a>';
         break;
 
     default:
