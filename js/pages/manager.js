@@ -144,6 +144,9 @@ P.log = () => {
 /* ----- gegevens verwijderen (recht op vergetelheid) ----- */
 P.verwijderen = () => {
   db();
+  if (!patients().length) {
+    return view(`<h1>Gegevens verwijderen</h1>${msg('info', 'Er zijn geen patiënten waarvan gegevens verwijderd kunnen worden.')}`);
+  }
   view(`<h1>Gegevens verwijderen</h1><p class="sub">Verwijder op verzoek van de patiënt alle persoonsgegevens (AVG, recht op vergetelheid). Financiële gegevens worden geanonimiseerd bewaard vanwege de fiscale bewaarplicht.</p><div id="vm"></div>
   <div class="card"><label for="zoek" style="margin-top:0">Zoek patiënt</label><input id="zoek" type="search" placeholder="Zoek op naam" autocomplete="off">
   <p class="muted small" id="geen" hidden>Geen patiënten gevonden met deze naam.</p><table class="stack" style="margin-top:12px"><thead><tr><th>Patiënt</th><th>Geboortedatum</th><th>Open afspraken</th><th>Open facturen</th><th></th></tr></thead><tbody>${patients().map(p => { const oa = S.afspraken.filter(a => a.patientId === p.id && ['aangevraagd', 'bevestigd'].includes(a.status) && a.datum >= today()).length, of = S.facturen.filter(f => f.patientId === p.id && f.status === 'open').length; return `<tr data-naam="${esc(naam(p).toLowerCase())}"><td>${esc(naam(p))}</td><td class="nowrap">${p.geboortedatum ? fmtD(p.geboortedatum) : ''}</td><td>${oa}</td><td>${of}</td><td><button class="btn sm danger" data-del="${p.id}">Verwijderen</button></td></tr>`; }).join('')}</tbody></table></div>`);
