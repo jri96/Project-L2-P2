@@ -26,12 +26,16 @@ switch ($pagina) {
 
     case 'home':
         Auth::vereisLogin();
+        $melding = Auth::melding();
+        if ($melding) {
+            echo '<p class="melding melding-fout">' . htmlspecialchars($melding) . '</p>';
+        }
         echo '<h1>Welkom ' . htmlspecialchars(Auth::gebruiker()['naam']) . '</h1>';
         echo '<a href="index.php?pagina=logout">Uitloggen</a>';
         break;
 
     case 'dashboard':
-        Auth::vereisLogin();
+        Auth::vereisRol('praktijkmanager');
         $dashboard = new DashboardController();
         $dashboard->index();
         break;
