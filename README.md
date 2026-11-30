@@ -39,6 +39,10 @@ js/pages/backlog.js      overzicht van alle stories met link naar de pagina waar
 js/testpaneel.js         alleen voor demo/testen
 database/schema.sql      MySQL-schema voor de echte database
 database/testdata.sql    dezelfde demo-gegevens als in de website
+database/us01-registratie.sql tabellen en procedure voor registratie (US-01)
+wireframes/registratie.html   schets van de registratiepagina, telefoonformaat
+wireframes/css/wireframe.css  opmaak van die schets
+wireframes/privacy.html        privacyverklaring bij de toestemming
 docs/userstories.md      alle user stories met acceptatiecriteria
 ```
 

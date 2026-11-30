@@ -1,5 +1,6 @@
 -- SmilePro – databaseschema (MySQL 8)
 -- Hoort bij alle user stories van project-L2-P2 (Sprint 1 t/m 3).
+-- US-01 registratie (#234, Arda Özkaya) staat ook in database/us01-registratie.sql.
 -- Uitvoeren:  mysql -u root -p < database/schema.sql   (daarna eventueel database/testdata.sql)
 
 DROP DATABASE IF EXISTS smilepro;
@@ -209,3 +210,77 @@ INSERT INTO tarief VALUES
   ('C11','Controle',29.50), ('M03','Gebitsreiniging, 5 min',15.60), ('X10','Röntgenfoto',18.40),
   ('A10','Verdoving',16.50), ('V71','Vulling één vlak',57.00), ('V72','Vulling twee vlakken',79.20),
   ('E13','Wortelkanaalbehandeling',170.00);
+
+-- US-01: account aanmaken vanuit de registratiepagina
+DROP PROCEDURE IF EXISTS sp_registreer_patient;
+DELIMITER $$
+CREATE PROCEDURE sp_registreer_patient(
+  IN p_voornaam VARCHAR(50),
+  IN p_achternaam VARCHAR(80),
+  IN p_email VARCHAR(120),
+  IN p_wachtwoord_hash VARCHAR(255),
+  IN p_geboortedatum DATE,
+  IN p_telefoon VARCHAR(20),
+  IN p_adres VARCHAR(120),
+  IN p_postcode VARCHAR(7),
+  IN p_woonplaats VARCHAR(60),
+  IN p_medisch TEXT,
+  IN p_privacy_akkoord TINYINT,
+  IN p_privacy_versie VARCHAR(30)
+)
+BEGIN
+  IF p_voornaam IS NULL OR CHAR_LENGTH(TRIM(p_voornaam)) = 0
+     OR p_achternaam IS NULL OR CHAR_LENGTH(TRIM(p_achternaam)) = 0
+     OR p_geboortedatum IS NULL
+     OR p_telefoon IS NULL OR CHAR_LENGTH(TRIM(p_telefoon)) = 0
+     OR p_adres IS NULL OR CHAR_LENGTH(TRIM(p_adres)) = 0
+     OR p_postcode IS NULL OR CHAR_LENGTH(TRIM(p_postcode)) = 0
+     OR p_woonplaats IS NULL OR CHAR_LENGTH(TRIM(p_woonplaats)) = 0
+     OR p_email IS NULL OR CHAR_LENGTH(TRIM(p_email)) = 0
+     OR p_wachtwoord_hash IS NULL OR CHAR_LENGTH(TRIM(p_wachtwoord_hash)) = 0
+  THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Dit veld is verplicht.';
+  END IF;
+
+  IF p_geboortedatum > CURRENT_DATE THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'De geboortedatum mag niet in de toekomst liggen.';
+  END IF;
+
+  IF p_privacy_akkoord IS NULL OR p_privacy_akkoord <> 1 THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Je moet akkoord gaan met de privacyverklaring om verder te gaan.';
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM privacyverklaring WHERE versie = p_privacy_versie) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Onze excuses, er is iets misgegaan. Probeer het later opnieuw.';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM gebruiker
+    WHERE email = TRIM(p_email) AND verwijderd_op IS NULL
+  ) THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Dit e-mailadres is al in gebruik.';
+  END IF;
+
+  START TRANSACTION;
+  BEGIN
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+      ROLLBACK;
+      SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Onze excuses, er is iets misgegaan. Probeer het later opnieuw.';
+    END;
+
+    INSERT INTO gebruiker (
+      rol, voornaam, achternaam, email, wachtwoord_hash,
+      geboortedatum, telefoon, adres, postcode, woonplaats, medisch
+    ) VALUES (
+      'patient', TRIM(p_voornaam), TRIM(p_achternaam), TRIM(p_email), p_wachtwoord_hash,
+      p_geboortedatum, TRIM(p_telefoon), TRIM(p_adres), TRIM(p_postcode), TRIM(p_woonplaats),
+      NULLIF(TRIM(IFNULL(p_medisch, '')), '')
+    );
+
+    INSERT INTO toestemming (gebruiker_id, versie)
+    VALUES (LAST_INSERT_ID(), p_privacy_versie);
+    COMMIT;
+  END;
+END$$
+DELIMITER ;
