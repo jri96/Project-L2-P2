@@ -15,6 +15,21 @@
     <p class="lead">Nieuwe patiënt. Velden met een ster zijn verplicht.</p>
   </header>
   <main>
+    <form id="form-registratie" novalidate>
+    <fieldset>
+      <legend>Persoonlijke gegevens</legend>
+      <div class="veld">
+        <label for="voornaam">Voornaam *</label>
+        <input id="voornaam" name="voornaam" type="text" autocomplete="given-name">
+      </div>
+      <p class="fout" id="fout-voornaam"></p>
+      <div class="veld">
+        <label for="achternaam">Achternaam *</label>
+        <input id="achternaam" name="achternaam" type="text" autocomplete="family-name">
+      </div>
+      <p class="fout" id="fout-achternaam"></p>
+    </fieldset>
+    </form>
   </main>
 </div>
 </body>
