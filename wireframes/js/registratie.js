@@ -1,10 +1,14 @@
-/* US-01: een e-mailadres dat al bestaat maakt geen tweede account. */
+/* US-01 Registratiepagina.
+   Demo-opslag in localStorage. Productie: database/us01-registratie.sql (sp_registreer_patient). */
 (function () {
   const VERSIE = 'v1.2';
   const SLEUTEL = 'smilepro-us01-accounts';
   const VERPLICHT = ['voornaam', 'achternaam', 'geboortedatum', 'adres', 'postcode', 'woonplaats', 'telefoon', 'email', 'wachtwoord'];
   const form = document.getElementById('form-registratie');
+  const login = document.getElementById('form-inloggen');
+  const gelukt = document.getElementById('gelukt');
   const formulierMelding = document.getElementById('formulier-melding');
+  let laatsteEmail = '';
 
   const hash = (s) => {
     let h = 2166136261;
@@ -39,14 +43,12 @@
     return JSON.parse(raw);
   }
 
-  function wisFouten() {
-    form.querySelectorAll('.fout').forEach((p) => { p.textContent = ''; });
-    form.querySelectorAll('.ongeldig').forEach((el) => {
+  function wisFouten(doel) {
+    doel.querySelectorAll('.fout').forEach((p) => { p.textContent = ''; });
+    doel.querySelectorAll('.ongeldig').forEach((el) => {
       el.classList.remove('ongeldig');
       el.removeAttribute('aria-invalid');
     });
-    formulierMelding.textContent = '';
-    formulierMelding.className = 'melding';
   }
 
   function foutBij(naam, tekst) {
@@ -56,11 +58,21 @@
     document.getElementById('fout-' + naam).textContent = tekst;
   }
 
+  function toonRegistratie() {
+    form.hidden = false;
+    gelukt.hidden = true;
+    login.hidden = true;
+    document.getElementById('login-melding').textContent = '';
+    document.getElementById('login-melding').className = 'melding';
+  }
+
   document.getElementById('schets-noot').textContent = 'Schets van de registratiepagina (US-01). Bestaand account: patient@smilepro.nl, wachtwoord Welkom123!.';
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    wisFouten();
+    wisFouten(form);
+    formulierMelding.textContent = '';
+    formulierMelding.className = 'melding';
     let ok = true;
     let eerste = null;
     const mark = (naam, tekst) => {
@@ -92,6 +104,77 @@
       formulierMelding.textContent = 'Dit e-mailadres is al in gebruik.';
       formulierMelding.className = 'melding fout';
     }
-    if (!ok && eerste) eerste.focus();
+    if (!ok) { if (eerste) eerste.focus(); return; }
+
+    lijst.push({
+      voornaam: form.voornaam.value.trim(),
+      achternaam: form.achternaam.value.trim(),
+      geboortedatum: geb,
+      adres: form.adres.value.trim(),
+      postcode: form.postcode.value.trim(),
+      woonplaats: form.woonplaats.value.trim(),
+      telefoon: form.telefoon.value.trim(),
+      email: email,
+      medisch: form.medisch.value.trim(),
+      wachtwoord: hash(pw),
+      privacyVersie: VERSIE,
+      privacyOp: new Date().toISOString()
+    });
+    try { localStorage.setItem(SLEUTEL, JSON.stringify(lijst)); }
+    catch (err) {
+      formulierMelding.textContent = 'Onze excuses, er is iets misgegaan. Probeer het later opnieuw.';
+      formulierMelding.className = 'melding fout';
+      return;
+    }
+
+    laatsteEmail = email;
+    form.hidden = true;
+    gelukt.hidden = false;
+    document.getElementById('gelukt-tekst').focus();
+  });
+
+  document.getElementById('toon-inloggen').addEventListener('click', () => {
+    gelukt.hidden = true;
+    login.hidden = false;
+    login.elements.email.value = laatsteEmail;
+    login.elements.wachtwoord.value = '';
+    login.elements.email.focus();
+  });
+
+  login.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const melding = document.getElementById('login-melding');
+    const email = login.elements.email.value.trim();
+    const pw = login.elements.wachtwoord.value;
+    if (!email || !pw) {
+      melding.textContent = 'Dit veld is verplicht.';
+      melding.className = 'melding fout';
+      return;
+    }
+    let lijst;
+    try { lijst = accounts(); }
+    catch (err) {
+      melding.textContent = 'Onze excuses, er is iets misgegaan. Probeer het later opnieuw.';
+      melding.className = 'melding fout';
+      return;
+    }
+    const acc = lijst.find((a) => a.email.toLowerCase() === email.toLowerCase() && a.wachtwoord === hash(pw));
+    if (!acc) {
+      login.elements.wachtwoord.value = '';
+      melding.textContent = 'E-mailadres of wachtwoord is onjuist.';
+      melding.className = 'melding fout';
+      return;
+    }
+    melding.textContent = 'Je bent ingelogd als ' + acc.voornaam + ' ' + acc.achternaam + '.';
+    melding.className = 'melding ok';
+  });
+
+  document.getElementById('herstel').addEventListener('click', () => {
+    localStorage.setItem(SLEUTEL, JSON.stringify(standaard()));
+    form.reset();
+    wisFouten(form);
+    formulierMelding.textContent = '';
+    formulierMelding.className = 'melding';
+    toonRegistratie();
   });
 })();
