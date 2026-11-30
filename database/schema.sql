@@ -203,6 +203,28 @@ CREATE TRIGGER toegangslog_geen_delete BEFORE DELETE ON toegangslog FOR EACH ROW
   SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'De toegangslog kan niet worden verwijderd.'$$
 DELIMITER ;
 
+-- #314 Dashboard: cijfers voor de praktijkmanager in één query
+CREATE VIEW v_dashboard AS
+SELECT
+  (SELECT COUNT(*) FROM afspraak WHERE datum = CURDATE() AND status <> 'geannuleerd')   AS afspraken_vandaag,
+  (SELECT COUNT(*) FROM gebruiker WHERE rol = 'patient' AND verwijderd_op IS NULL)      AS aantal_patienten,
+  (SELECT COUNT(*) FROM factuur WHERE status = 'open')                                  AS openstaande_facturen,
+  (SELECT COALESCE(SUM(totaal), 0) FROM factuur WHERE status = 'open')                  AS openstaand_bedrag;
+
+-- #347 Behandelingen en scores: gemiddelde feedbackscore per tandarts, hoogste eerst
+CREATE VIEW v_feedback_per_tandarts AS
+SELECT
+  t.id                                  AS tandarts_id,
+  CONCAT(t.voornaam, ' ', t.achternaam) AS tandarts,
+  COUNT(f.id)                           AS aantal_scores,
+  ROUND(AVG(f.score), 1)                AS gemiddelde_score
+FROM gebruiker t
+LEFT JOIN afspraak a ON a.tandarts_id = t.id
+LEFT JOIN feedback f ON f.afspraak_id = a.id
+WHERE t.rol = 'tandarts'
+GROUP BY t.id, t.voornaam, t.achternaam
+ORDER BY gemiddelde_score DESC;
+
 -- Vaste gegevens
 INSERT INTO privacyverklaring VALUES ('v1.2', '2026-09-01');
 INSERT INTO tarief VALUES
