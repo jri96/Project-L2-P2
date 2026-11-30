@@ -145,7 +145,18 @@ P.log = () => {
 P.verwijderen = () => {
   db();
   view(`<h1>Gegevens verwijderen</h1><p class="sub">Verwijder op verzoek van de patiënt alle persoonsgegevens (AVG, recht op vergetelheid). Financiële gegevens worden geanonimiseerd bewaard vanwege de fiscale bewaarplicht.</p><div id="vm"></div>
-  <div class="card"><table class="stack"><thead><tr><th>Patiënt</th><th>Geboortedatum</th><th>Open afspraken</th><th>Open facturen</th><th></th></tr></thead><tbody>${patients().map(p => { const oa = S.afspraken.filter(a => a.patientId === p.id && ['aangevraagd', 'bevestigd'].includes(a.status) && a.datum >= today()).length, of = S.facturen.filter(f => f.patientId === p.id && f.status === 'open').length; return `<tr><td>${esc(naam(p))}</td><td class="nowrap">${p.geboortedatum ? fmtD(p.geboortedatum) : ''}</td><td>${oa}</td><td>${of}</td><td><button class="btn sm danger" data-del="${p.id}">Verwijderen</button></td></tr>`; }).join('')}</tbody></table></div>`);
+  <div class="card"><label for="zoek" style="margin-top:0">Zoek patiënt</label><input id="zoek" type="search" placeholder="Zoek op naam" autocomplete="off">
+  <p class="muted small" id="geen" hidden>Geen patiënten gevonden met deze naam.</p><table class="stack" style="margin-top:12px"><thead><tr><th>Patiënt</th><th>Geboortedatum</th><th>Open afspraken</th><th>Open facturen</th><th></th></tr></thead><tbody>${patients().map(p => { const oa = S.afspraken.filter(a => a.patientId === p.id && ['aangevraagd', 'bevestigd'].includes(a.status) && a.datum >= today()).length, of = S.facturen.filter(f => f.patientId === p.id && f.status === 'open').length; return `<tr data-naam="${esc(naam(p).toLowerCase())}"><td>${esc(naam(p))}</td><td class="nowrap">${p.geboortedatum ? fmtD(p.geboortedatum) : ''}</td><td>${oa}</td><td>${of}</td><td><button class="btn sm danger" data-del="${p.id}">Verwijderen</button></td></tr>`; }).join('')}</tbody></table></div>`);
+  // rijen filteren terwijl je typt
+  $('#zoek').oninput = () => {
+    const zoek = $('#zoek').value.trim().toLowerCase();
+    let zichtbaar = 0;
+    $$('tr[data-naam]').forEach(tr => {
+      tr.hidden = !tr.dataset.naam.includes(zoek);
+      if (!tr.hidden) zichtbaar++;
+    });
+    $('#geen').hidden = zichtbaar > 0;
+  };
   $$('[data-del]').forEach(b => b.onclick = () => {
     const p = user(+b.dataset.del);
     confirmBox('Gegevens definitief verwijderen?', `Alle persoonsgegevens, dossiernotities, behandelplannen en feedback van ${naam(p)} worden verwijderd. Dit kan niet ongedaan worden gemaakt.`, 'Definitief verwijderen', () => {
