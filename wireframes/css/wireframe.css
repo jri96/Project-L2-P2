@@ -15,3 +15,8 @@ body {
   border-left: 2px solid #111;
   border-right: 2px solid #111;
 }
+.top { padding: 16px 16px 8px; border-bottom: 2px solid #111; background: #fff; }
+.schets { margin: 0; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #5c5c5c; }
+.merk { margin: 8px 0 0; font-weight: 700; }
+h1 { font-size: 26px; line-height: 1.15; margin: 4px 0; }
+.lead { margin: 0 0 8px; color: #5c5c5c; font-size: 14px; }
