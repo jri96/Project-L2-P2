@@ -56,7 +56,15 @@ P.omzet = () => {
     const bars = (val, m, fmt) => `<div class="bars">${rows.map(r => `<div class="bar" title="${esc(lbl(r.k))}: ${fmt(r[val])}"><i style="height:${(r[val] / m * 100).toFixed(1)}%"></i><span>${esc(lbl(r.k))}</span></div>`).join('')}</div>`;
     $('#out').innerHTML = `<div class="grid"><div class="card"><div class="muted small">Omzet ${fmtD(van)} – ${fmtD(tot)}</div><div class="stat">${euro(F.reduce((s, x) => s + x.totaal, 0))}</div><div class="small muted">${F.length} facturen, waarvan ${euro(F.filter(x => x.status === 'betaald').reduce((s, x) => s + x.totaal, 0))} betaald</div></div>
     <div class="card"><div class="muted small">Afspraken in deze periode</div><div class="stat">${A.length}</div><div class="small muted">${A.filter(a => a.status === 'afgerond').length} afgerond, ${A.filter(a => a.status !== 'afgerond').length} gepland</div></div></div>
-    <div class="card"><h2>Omzet per ${perMaand ? 'maand' : 'dag'}</h2>${bars('omzet', max, euro)}</div><div class="card"><h2>Afspraken per ${perMaand ? 'maand' : 'dag'}</h2>${bars('n', maxN, String)}</div>`;
+    <div class="card"><h2>Omzet per ${perMaand ? 'maand' : 'dag'}</h2>${bars('omzet', max, euro)}</div><div class="card"><h2>Afspraken per ${perMaand ? 'maand' : 'dag'}</h2>${bars('n', maxN, String)}</div>
+    <div class="actions"><button type="button" class="btn sec" id="csv">Download als CSV</button></div>`;
+
+    // overzicht downloaden zodat de praktijkmanager het in Excel kan openen
+    $('#csv').onclick = () => {
+      const regels = [perMaand ? 'Maand;Omzet;Afspraken' : 'Datum;Omzet;Afspraken'];
+      for (const r of rows) regels.push(`${r.k};${r.omzet.toFixed(2).replace('.', ',')};${r.n}`);
+      download(`omzet_${van}_${tot}.csv`, 'text/csv;charset=utf-8', '\uFEFF' + regels.join('\r\n'));
+    };
   };
   $$('[data-p]').forEach(b => b.onclick = () => {
     $$('[data-p]').forEach(x => x.classList.toggle('ghost', x !== b)); const p = b.dataset.p, t = today(), d = new Date();
