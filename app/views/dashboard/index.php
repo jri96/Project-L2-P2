@@ -7,6 +7,12 @@
         <h1>Dashboard</h1>
         <p class="subtitel">Overzicht van de praktijk op <?= date('d-m-Y') ?></p>
 
+        <?php if ($fout): ?>
+            <div class="melding melding-fout"><?= htmlspecialchars($fout) ?></div>
+        <?php elseif ($melding): ?>
+            <div class="melding melding-info"><?= htmlspecialchars($melding) ?></div>
+        <?php endif; ?>
+
         <section class="kaarten">
             <div class="kaart">
                 <span class="kaart-titel">Afspraken vandaag</span>

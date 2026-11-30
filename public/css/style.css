@@ -80,6 +80,12 @@ body {
     border: 1px solid #f5c2bf;
 }
 
+.melding-info {
+    background-color: #e8f4fa;
+    color: #0a5c78;
+    border: 1px solid #b9dcea;
+}
+
 .verborgen {
     display: none;
 }
